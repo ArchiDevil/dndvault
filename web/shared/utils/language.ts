@@ -289,6 +289,66 @@ export const mapMonsterHabitat = (habitat: MonsterHabitat) => {
   }
 }
 
+export const mapMonsterType = (type: MonsterType) => {
+  if (type === 'aberration') {
+    return 'Аберрация'
+  } else if (type === 'beast') {
+    return 'Зверь'
+  } else if (type === 'celestial') {
+    return 'Небожитель'
+  } else if (type === 'construct') {
+    return 'Конструкт'
+  } else if (type === 'dragon') {
+    return 'Дракон'
+  } else if (type === 'elemental') {
+    return 'Элементаль'
+  } else if (type === 'fey') {
+    return 'Фея'
+  } else if (type === 'fiend') {
+    return 'Исчадие'
+  } else if (type === 'giant') {
+    return 'Великан'
+  } else if (type === 'humanoid') {
+    return 'Гуманоид'
+  } else if (type === 'monstrosity') {
+    return 'Монстр'
+  } else if (type === 'ooze') {
+    return 'Слизь'
+  } else if (type === 'plant') {
+    return 'Растение'
+  } else if (type === 'undead') {
+    return 'Нежить'
+  } else if (type === 'celestial_fiend') {
+    return 'Исчадие или Небожитель'
+  } else {
+    return `Неизвестный тип ${type}`
+  }
+}
+
+export const mapMonsterSize = (size: MonsterSize) => {
+  if (size === 'tiny') {
+    return 'Крошечное'
+  } else if (size === 'small') {
+    return 'Маленькое'
+  } else if (size === 'medium') {
+    return 'Среднее'
+  } else if (size === 'large') {
+    return 'Большое'
+  } else if (size === 'huge') {
+    return 'Огромное'
+  } else if (size === 'gargantuan') {
+    return 'Гигантское'
+  } else if (size === 'small_medium') {
+    return 'Маленькое или Среднее'
+  } else if (size === 'large_huge') {
+    return 'Большое или Огромное'
+  } else if (size === 'huge_gargantuan') {
+    return 'Огромное или Громадное'
+  } else {
+    return `Неизвестный размер ${size}`
+  }
+}
+
 export const mapMonsterTreasure = (treasure: MonsterTreasure) => {
   if (treasure === 'any') {
     return 'Любые'
