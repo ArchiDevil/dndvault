@@ -81,7 +81,7 @@ const cachedToc = defineCachedFunction(
     return toc
   },
   {
-    maxAge: 60 * 60 * 24,
+    maxAge: 60 * 60,
     name: 'cachedToc',
   }
 )
