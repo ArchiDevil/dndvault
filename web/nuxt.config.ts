@@ -105,7 +105,7 @@ export default defineNuxtConfig({
     '/magic-items/**': {swr: 3600},
     '/monsters/**': {swr: 3600},
     '/rules/**': {swr: 3600},
-    '/spell-cards/**': {sitemap: false},
+    '/spell-cards/**': {swr: 3600},
     '/spells/**': {swr: 3600},
   },
 })
