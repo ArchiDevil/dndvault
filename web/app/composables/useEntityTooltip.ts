@@ -4,6 +4,7 @@ import {
   autoPlacement,
   autoUpdate,
   size,
+  shift,
 } from '@floating-ui/vue'
 import {type TemplateRef} from 'vue'
 
@@ -52,6 +53,11 @@ export const useEntityTooltip = (
     whileElementsMounted: autoUpdate,
     middleware: [
       offset(4),
+      autoPlacement({
+        padding: 8,
+        autoAlignment: true,
+      }),
+      shift(),
       size({
         padding: 8,
         apply({availableHeight, elements}) {
@@ -59,9 +65,6 @@ export const useEntityTooltip = (
             maxHeight: `${Math.max(0, availableHeight)}px`,
           })
         },
-      }),
-      autoPlacement({
-        padding: 8,
       }),
     ],
   })
