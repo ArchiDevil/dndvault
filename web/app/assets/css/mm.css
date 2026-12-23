@@ -8,6 +8,39 @@
   aside.sb-example {
     @apply columns-1 max-w-[75%];
 
+    h5 {
+      /* not possible to put .sb-part from Markdown here, so we need to imitate it */
+
+      @apply relative -mr-6 pr-6;
+
+      &::before {
+        /* line */
+
+        @apply w-1 h-12 absolute block content-[''];
+        @apply right-6 top-0 -mr-7 bg-[#727171];
+      }
+
+      &::after {
+        /* number in a circle */
+
+        @apply content-['1'];
+        @apply text-lg/6 text-center text-white rounded-full;
+        @apply size-6 block absolute right-6 top-1/2 -translate-y-[10%];
+        @apply -mr-[38px] bg-[#727171];
+      }
+    }
+
+    h5 ~ p {
+      @apply relative -mr-6 pr-6;
+
+      &::after {
+        background: linear-gradient(to left, #72717150, #c8dcdb00 20%);
+
+        @apply w-full h-12 absolute block content-[''];
+        @apply right-0 top-0 -translate-y-[28px];
+      }
+    }
+
     .sb-part {
       @apply relative;
 
