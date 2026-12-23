@@ -1,5 +1,6 @@
 import {Marked, type Tokens} from 'marked'
 import {createDirectives, presetDirectiveConfigs} from 'marked-directive'
+import {withStatblocks} from '~~/server/utils/statblocks'
 
 const isHeading = (token: Tokens.Generic): token is Tokens.Heading =>
   token.type === 'heading'
@@ -73,9 +74,13 @@ export const renderedChapter = defineCachedFunction(
       ])
     )
 
-    const renderedContent = marked.parse(chapterData.content, {
-      async: false,
-    })
+    const tokens = await withStatblocks(
+      marked,
+      marked.lexer(chapterData.content),
+      backendAddress,
+      commonParams.headers
+    )
+    const renderedContent = marked.parser(tokens)
 
     return {
       toc: toc,

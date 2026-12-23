@@ -22,8 +22,7 @@ export const createSbHeaderDirective = (
         link: `#${transliteration}`,
       })
 
-      const level =
-        overrideLevel !== undefined ? overrideLevel : token.attrs.level
+      const level = overrideLevel || token.attrs.level
       const title = `<h${level} id="${transliteration}">${token.attrs.title}</h${level}>`
       const type = `<p class="creature-type">${token.attrs.type}</p>`
       return `${title}${type}`
