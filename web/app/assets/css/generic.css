@@ -384,4 +384,9 @@
       @apply mb-0;
     }
   }
+
+  aside.statblock-missing {
+    @apply columns-1 text-sm;
+    @apply p-4 my-4 border-red-500 bg-red-100;
+  }
 }

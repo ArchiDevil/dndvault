@@ -1,6 +1,7 @@
 import {type DefaultStatus} from '#shared/types/backendTypes'
 import {Marked} from 'marked'
 import {createDirectives, presetDirectiveConfigs} from 'marked-directive'
+import {withStatblocks} from '~~/server/utils/statblocks'
 
 type DirectusChapter = {
   id: number
@@ -25,12 +26,12 @@ const cachedToc = defineCachedFunction(
     chapterLink: string,
     bookId: number,
     chapterSlug: string,
-    token: string
+    token: string,
+    backendAddress: string
   ) => {
+    const headers = {Authorization: `Bearer ${token}`}
     const {data} = await $fetch<{data: {content: string}[]}>(chapterLink, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+      headers,
       query: {
         filter: {
           book_id: {
@@ -54,7 +55,8 @@ const cachedToc = defineCachedFunction(
       createDirectives([
         ...presetDirectiveConfigs,
         {level: 'container', marker: '::::'},
-        createSbHeaderDirective((record) => {
+        createSbHeaderDirective((record: TocRecord) => {
+          // Same rule as for ordinary headings and `::sbheader`: level 2 goes to the book
           if (record.level === 2) {
             toc.push({
               title: record.text,
@@ -77,7 +79,13 @@ const cachedToc = defineCachedFunction(
         },
       }
     )
-    await marked.parse(content, {async: true})
+    const tokens = await withStatblocks(
+      marked,
+      marked.lexer(content),
+      backendAddress,
+      headers
+    )
+    marked.parser(tokens)
     return toc
   },
   {
@@ -113,7 +121,13 @@ export default defineEventHandler(async (event): Promise<ChapterData[]> => {
 
   for (const chapter of publishedChapters) {
     tocs[chapter.slug] = chapter.parse_titles
-      ? await cachedToc(chaptersLink, bookData.id, chapter.slug, staticToken)
+      ? await cachedToc(
+          chaptersLink,
+          bookData.id,
+          chapter.slug,
+          staticToken,
+          backendAddress
+        )
       : []
   }
 
