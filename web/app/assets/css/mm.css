@@ -1,0 +1,124 @@
+.cc.mm-2024 {
+  --table-light-bg-color: #f1f7f2;
+  --table-medium-bg-color: #d9e7dd;
+  --table-darker-bg-color: #c0d8b7;
+
+  --rules-bg-color: #d5e1e4;
+
+  aside.sb-example {
+    @apply columns-1 max-w-[75%];
+
+    .sb-part {
+      @apply relative;
+
+      &::before {
+        @apply w-1 h-full absolute block content-[''];
+        @apply right-6 top-0 -mr-7;
+      }
+
+      &::after {
+        @apply text-lg/6 text-center text-white rounded-full;
+        @apply size-6 block absolute right-6 top-1/2 -translate-y-1/2;
+        @apply -mr-[38px];
+      }
+    }
+  }
+
+  aside.sb-example {
+    .sb-part {
+      @apply min-h-[32px] -mr-6 pr-6;
+    }
+
+    .sb-part:nth-of-type(2n + 1) {
+      background: linear-gradient(to left, #9d6b4550, #c8dcdb00 20%);
+
+      &::before {
+        @apply bg-[#9d6b45];
+      }
+
+      &::after {
+        @apply bg-[#9d6b45];
+      }
+    }
+
+    .sb-part:nth-of-type(2n) {
+      background: linear-gradient(to left, #72717150, #c8dcdb00 20%);
+
+      &::before {
+        @apply bg-[#727171];
+      }
+
+      &::after {
+        @apply bg-[#727171];
+      }
+    }
+
+    .sb-part.part-2::after {
+      @apply content-['2'];
+    }
+    .sb-part.part-3 {
+      @apply mb-1;
+
+      &::after {
+        @apply content-['3'];
+      }
+    }
+    .sb-part.part-4::after {
+      @apply content-['4'];
+    }
+    .sb-part.part-5::after {
+      @apply content-['5'];
+    }
+    .sb-part.part-6::after {
+      @apply content-['6'];
+    }
+    .sb-part.part-7::after {
+      @apply content-['7'];
+    }
+    .sb-part.part-8::after {
+      @apply content-['8'];
+    }
+  }
+
+  aside.example-desc {
+    @apply relative p-1;
+    @apply border-0 bg-[--statblock-bg-color] pl-5;
+
+    p:first-child {
+      /* number */
+
+      @apply absolute -ml-[34px] z-10 w-6 h-6;
+      @apply text-lg/6 text-center text-white rounded-full;
+    }
+
+    &::before {
+      /* line */
+
+      @apply h-full w-1 -mt-1 -ml-6 content-[''] block absolute;
+    }
+  }
+
+  aside.example-desc:nth-of-type(2n) {
+    background: linear-gradient(to right, #9d6b4550, #c8dcdb00 70%);
+
+    p:first-child {
+      @apply bg-[#9d6b45];
+    }
+
+    &::before {
+      @apply bg-[#9d6b45];
+    }
+  }
+
+  aside.example-desc:nth-of-type(2n + 1) {
+    background: linear-gradient(to right, #72717150, #c8dcdb00 70%);
+
+    p:first-child {
+      @apply bg-[#727171];
+    }
+
+    &::before {
+      @apply bg-[#727171];
+    }
+  }
+}
