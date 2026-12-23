@@ -29,8 +29,12 @@
   --statblock-border-color: #818180;
 
   --subheading-text-color: #27272a;
-  --link-text-color: #7f1d1d;
-  --link-text-darker-color: #450a0a;
+
+  --entity-text-color: #7f1d1d;
+  --entity-text-darker-color: #450a0a;
+
+  --link-text-color: #114f9b;
+  --link-text-darker-color: #11345f;
 
   --quote-box-bg-color: #d5dbd1;
   --quote-box-border-color: #7b8d75;
@@ -119,16 +123,47 @@
 
   /* links */
   a {
-    @apply font-bold;
     @apply text-[--link-text-color] hover:text-[--link-text-darker-color];
   }
 
-  a[href^='/spells/'] {
-    @apply text-[--spell-text-color] hover:text-[--spell-text-darker-color] italic;
+  a[href^='/backgrounds/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
+  }
+
+  a[href^='/equipment/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
+  }
+
+  a[href^='/facilities/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
+  }
+
+  a[href^='/feats/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
   }
 
   a[href^='/magic-items/'] {
+    @apply font-bold;
     @apply text-[--magic-item-text-color] hover:text-[--magic-item-text-darker-color] italic;
+  }
+
+  a[href^='/monsters/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
+  }
+
+  a[href^='/rules/'] {
+    @apply font-bold;
+    @apply text-[--entity-text-color] hover:text-[--entity-text-darker-color];
+  }
+
+  a[href^='/spells/'] {
+    @apply font-bold;
+    @apply text-[--spell-text-color] hover:text-[--spell-text-darker-color] italic;
   }
 
   .heading-link {
