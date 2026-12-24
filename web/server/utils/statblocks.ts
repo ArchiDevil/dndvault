@@ -41,19 +41,33 @@ export const withStatblocks = async (
     return tokens
   }
 
-  const {data} = await $fetch<{data: Monster[]}>(
-    `${backendAddress}/items/monsters`,
-    {
-      headers,
-      query: {
-        filter: {id: {_in: [...new Set(ids)]}},
-        fields: 'id,statblock',
-        limit: -1,
-      },
+  // Directus does not return more than a page at a time, so the creatures are
+  // read page by page until a page comes back short
+  const monsters: Monster[] = []
+  const pageSize = 50
+  let offset = 0
+  for (;;) {
+    const {data} = await $fetch<{data: Monster[]}>(
+      `${backendAddress}/items/monsters`,
+      {
+        headers,
+        query: {
+          filter: {id: {_in: [...new Set(ids)]}},
+          fields: 'id,statblock',
+          limit: pageSize,
+          offset,
+        },
+      }
+    )
+    monsters.push(...data)
+    if (data.length < pageSize) {
+      break
     }
-  )
+    offset += data.length
+  }
+
   const statblocks = new Map(
-    data.map((monster) => [monster.id, monster.statblock])
+    monsters.map((monster) => [monster.id, monster.statblock])
   )
 
   const expand = (token: Token): Token[] => {
