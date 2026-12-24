@@ -107,6 +107,7 @@ export type MonsterData = {
   habitat: MonsterHabitat[]
   treasure: MonsterTreasure[]
   unique: boolean
+  renderedStatblock: string
   renderedDescription: string
   source: {
     title: string

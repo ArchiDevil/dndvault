@@ -7,7 +7,7 @@ const {monster} = defineProps<{
 <template>
   <article
     class="cc"
-    v-html="monster?.renderedDescription" />
+    v-html="monster?.renderedStatblock" />
 </template>
 
 <style scoped>

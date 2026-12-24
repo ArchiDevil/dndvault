@@ -76,7 +76,10 @@ watchEffect(() => {
     class="max-w-[750px]"
     ref="root">
     <article
-      class="cc my-4"
+      class="cc mt-4"
+      v-html="monster?.renderedStatblock" />
+    <article
+      class="cc mb-4"
       v-html="monster?.renderedDescription" />
     <aside
       v-if="!monster?.unique"

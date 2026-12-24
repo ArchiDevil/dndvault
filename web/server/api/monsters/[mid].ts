@@ -11,6 +11,7 @@ type DirectusMonster = {
   title: string
   original_title: string
   statblock: string
+  description: string
   habitat: MonsterHabitat[]
   treasure: MonsterTreasure[]
   unique: boolean
@@ -37,6 +38,7 @@ export default defineEventHandler(async (event): Promise<MonsterData> => {
           'treasure',
           'unique',
           'statblock',
+          'description',
           'source.title',
           'source.description',
         ].join(','),
@@ -58,7 +60,8 @@ export default defineEventHandler(async (event): Promise<MonsterData> => {
       sbStatsDirective,
     ])
   )
-  const renderedContent = await marked.parse(monster.statblock, {
+  const renderedStatblock = await marked.parse(monster.statblock, {async: true})
+  const renderedDescription = await marked.parse(monster.description, {
     async: true,
   })
 
@@ -69,7 +72,8 @@ export default defineEventHandler(async (event): Promise<MonsterData> => {
     habitat: monster.habitat,
     treasure: monster.treasure,
     unique: monster.unique,
-    renderedDescription: renderedContent,
+    renderedStatblock: renderedStatblock,
+    renderedDescription: renderedDescription,
     source: monster.source,
   }
 })
