@@ -4,10 +4,6 @@ import {mapAbility, mapSkill} from '~~/shared/utils/language'
 
 import '~/assets/css/generic.css'
 
-definePageMeta({
-  middleware: 'redirects',
-})
-
 const route = useRoute()
 const backgroundSlug = computed(() => route.params.slug) as ComputedRef<
   string | undefined

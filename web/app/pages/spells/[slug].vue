@@ -3,10 +3,6 @@ import EntitySource from '~/components/entities/EntitySource.vue'
 
 import '~/assets/css/generic.css'
 
-definePageMeta({
-  middleware: 'redirects',
-})
-
 const route = useRoute()
 const spellSlug = computed(() => route.params.slug) as ComputedRef<
   string | undefined
