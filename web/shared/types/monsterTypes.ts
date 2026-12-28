@@ -18,7 +18,7 @@ export type MonsterHabitat =
 export type MonsterTreasure =
   | 'any'
   | 'arcana'
-  | 'arnaments'
+  | 'armaments'
   | 'implements'
   | 'relics'
   | 'individual'

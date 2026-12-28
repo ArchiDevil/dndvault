@@ -294,7 +294,7 @@ export const mapMonsterTreasure = (treasure: MonsterTreasure) => {
     return 'Любые'
   } else if (treasure === 'arcana') {
     return 'Тайная магия'
-  } else if (treasure === 'arnaments') {
+  } else if (treasure === 'armaments') {
     return 'Вооружение'
   } else if (treasure === 'implements') {
     return 'Принадлежности'
@@ -312,7 +312,7 @@ export const mapMonsterTreasureLink = (treasure: MonsterTreasure) => {
     return '/book-dmg-2024/chapter-7-random-items'
   } else if (treasure === 'arcana') {
     return '/book-dmg-2024/chapter-7-random-items#tablici_taynoy_magii'
-  } else if (treasure === 'arnaments') {
+  } else if (treasure === 'armaments') {
     return '/book-dmg-2024/chapter-7-random-items#tablici_vooruzheniya'
   } else if (treasure === 'implements') {
     return '/book-dmg-2024/chapter-7-random-items#tablici_prinadlezhnostey'
