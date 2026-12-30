@@ -54,7 +54,8 @@ export const sbStatsDirective: DirectiveConfig = {
     const getModifier = (stat: number, savemod?: string) => {
       if (savemod) return savemod
       const mod = Math.floor((stat - 10) / 2)
-      return `${mod >= 0 ? '+' : ''}${mod.toFixed(0)}`
+      // replace minus with typographic minus
+      return `${mod >= 0 ? '+' : '−'}${mod >= 0 ? mod.toFixed(0) : mod.toFixed(0).slice(1)}`
     }
 
     const getRow = (name: string, stat: number, savemod?: string) => {
