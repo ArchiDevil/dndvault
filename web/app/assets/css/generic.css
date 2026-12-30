@@ -212,6 +212,16 @@
     @apply border border-solid p-4 my-4 text-sm;
   }
 
+  aside.author {
+    @apply border-2 rounded-lg;
+
+    p:last-child {
+      @apply text-right mt-2 text-base;
+
+      font-variant: small-caps;
+    }
+  }
+
   aside.rules {
     @apply border-[--rules-border-color] bg-[--rules-bg-color] text-[--rules-text-color];
     @apply px-6 border-x-0 border-y-4 shadow-xl;
@@ -276,8 +286,16 @@
     }
 
     /* for initiative */
-    strong:nth-of-type(2) {
+    p:nth-child(3) > strong:nth-of-type(2) {
       @apply ml-8;
+    }
+
+    ol {
+      @apply my-2 pl-4;
+
+      li {
+        @apply list-decimal list-outside;
+      }
     }
 
     .stats {

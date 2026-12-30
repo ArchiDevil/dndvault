@@ -5,6 +5,10 @@
 
   --rules-bg-color: #d5e1e4;
 
+  aside.author {
+    @apply border-4 rounded-2xl bg-[#fceeeb] border-[#b17f73] max-w-[75%] mx-auto shadow-xl;
+  }
+
   aside.sb-example {
     @apply columns-1 max-w-[95%] md:max-w-[75%];
 

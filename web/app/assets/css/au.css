@@ -15,7 +15,11 @@
     @apply shadow-xl px-8 py-6;
 
     p {
-      @apply last:text-right last:font-semibold last:text-lg;
+      @apply last:font-semibold last:text-lg;
+
+      &:last-child {
+        font-variant: unset;
+      }
     }
   }
 
