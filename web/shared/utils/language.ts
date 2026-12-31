@@ -337,7 +337,7 @@ export const mapMonsterSize = (size: MonsterSize) => {
   } else if (size === 'huge') {
     return 'Огромное'
   } else if (size === 'gargantuan') {
-    return 'Гигантское'
+    return 'Громадное'
   } else if (size === 'small_medium') {
     return 'Маленькое или Среднее'
   } else if (size === 'large_huge') {
