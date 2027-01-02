@@ -9,8 +9,8 @@ export const useSpellSubtext = (
       spellValue.level === 0
         ? `Заговор (0 уровень)`
         : `${spellValue.level} уровень`
-    const classes = spellValue.classes.join(', ')
-    return `${level}, ${mapSchoolName(spellValue.school)} (${classes})`
+
+    return `${level}, ${mapSchoolName(spellValue.school)}`
   })
 
   return subtext

@@ -74,6 +74,10 @@ const {floatingStyles, data, status, referenceVisible} =
     <article
       class="cc"
       v-html="spell?.renderedDescription" />
+    <p class="mt-2">
+      <span class="font-semibold">Доступно классам:</span>
+      {{ spell?.classes.join(', ') }}
+    </p>
     <EntitySource :entity="spell" />
 
     <ErrorReport class="mt-2 print:hidden" />
