@@ -16,6 +16,7 @@ export const useMonsterTreasureText = (
       text: mapMonsterTreasure(t),
       link: mapMonsterTreasureLink(t),
     }))
+    mapped.sort((a, b) => a.text.localeCompare(b.text))
     if (mapped.length === 0) return [{text: 'Нет'}]
     return mapped
   })

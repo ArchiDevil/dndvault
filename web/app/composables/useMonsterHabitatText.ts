@@ -8,7 +8,7 @@ export const useMonsterHabitatText = (
     if (!monsterValue) return ''
 
     const mapped = monsterValue.habitat.map((h) => mapMonsterHabitat(h))
-    return mapped.join(', ')
+    return mapped.sort().join(', ')
   })
   return text
 }
